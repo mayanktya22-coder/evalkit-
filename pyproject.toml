@@ -21,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6"]
+ui = ["streamlit>=1.38"]
 
 [project.scripts]
 evalkit = "evalkit.cli:app"

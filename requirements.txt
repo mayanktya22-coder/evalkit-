@@ -1,0 +1,6 @@
+streamlit>=1.38
+pydantic>=2.6
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+rapidfuzz>=3.6
