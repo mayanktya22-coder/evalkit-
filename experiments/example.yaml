@@ -1,0 +1,10 @@
+# One experiment: every sample x model x prompt variant.
+# Paths are relative to the directory you run the command from.
+name: sample_qa
+dataset: data/sample_qa.jsonl
+prompts:
+  - prompts/qa_direct.txt
+  - prompts/qa_step_by_step.txt
+models:
+  - gemini-flash
+output: results/sample_qa.jsonl

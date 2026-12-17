@@ -1,0 +1,5 @@
+{"id": "q1", "input": "What is the capital of France?", "reference": "Paris", "metadata": {"category": "geography"}}
+{"id": "q2", "input": "What is the boiling point of water at sea level in Celsius?", "reference": "100 degrees Celsius", "metadata": {"category": "science"}}
+{"id": "q3", "input": "Who wrote the play Romeo and Juliet?", "reference": "William Shakespeare", "metadata": {"category": "literature"}}
+{"id": "q4", "input": "Which planet is the largest in our solar system?", "reference": "Jupiter", "metadata": {"category": "science"}}
+{"id": "q5", "input": "How many continents are there on Earth?", "reference": "Seven", "metadata": {"category": "geography"}}

@@ -1,0 +1,4 @@
+Answer the question. Think step by step, then give the final answer on its own last line.
+
+Question: {{input}}
+Answer:
