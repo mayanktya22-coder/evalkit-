@@ -45,11 +45,14 @@ class Settings(BaseModel):
 def load_settings(
     config_path: str | Path = "evalkit.yaml",
     env_path: str | Path = ".env",
+    *,
+    budget_env: str = "DAILY_REQUEST_BUDGET",
 ) -> Settings:
     """Load settings from a YAML file and a .env file.
 
     Values in the process environment win over values in .env.
     Values in .env win over values in the YAML file.
+    ``budget_env`` names the env variable that sets the daily request budget.
     """
     env = load_env_file(env_path)
     env.update(os.environ)
@@ -58,7 +61,7 @@ def load_settings(
     raw = parse_yaml(path.read_text(encoding="utf-8")) if path.exists() else {}
 
     timeout = _env_float(env, "REQUEST_TIMEOUT", raw.get("request_timeout", 60.0))
-    budget = _env_int(env, "DAILY_REQUEST_BUDGET", raw.get("daily_request_budget", 100))
+    budget = _env_int(env, budget_env, raw.get("daily_request_budget", 100))
     cache_dir = env.get("CACHE_DIR") or raw.get("cache_dir") or ".cache/evalkit"
 
     models: dict[str, ModelConfig] = {}
@@ -217,6 +220,44 @@ def load_experiment(path: str | Path) -> ExperimentConfig:
         raise FileNotFoundError(f"Experiment file not found: {file_path}")
     raw = parse_yaml(file_path.read_text(encoding="utf-8"))
     return ExperimentConfig(**raw)
+
+
+def apply_experiment_overrides(
+    settings: Settings, experiment: ExperimentConfig
+) -> Settings:
+    """Return settings with model choices from the experiment applied."""
+    if experiment.judge_model is None:
+        return settings
+    return settings.model_copy(update={"judge_model": experiment.judge_model})
+
+
+def enforce_experiment_judge_independence(
+    settings: Settings, experiment: ExperimentConfig
+) -> list[str]:
+    """Check that the judge differs from every model under test.
+
+    Raises a ValueError when the judge and a model under test are the same
+    and allow_same_judge is false. Returns the names of models under test
+    that share their model id with the judge when allow_same_judge is true.
+    """
+    if settings.judge_model is None:
+        raise ValueError(
+            "No judge_model is set. Set judge_model in the experiment file or evalkit.yaml."
+        )
+    for model_name in experiment.models:
+        if model_name not in settings.models:
+            raise KeyError(f"Unknown model name: {model_name}")
+    if settings.judge_model not in settings.models:
+        subject_ids = {settings.models[name].model for name in experiment.models}
+        if settings.judge_model not in subject_ids:
+            raise KeyError(f"Unknown judge model name: {settings.judge_model}")
+
+    warned: set[tuple[str, str]] = set()
+    same_models: list[str] = []
+    for model_name in experiment.models:
+        if enforce_judge_independence(settings, model_name, warned=warned):
+            same_models.append(model_name)
+    return same_models
 
 
 def load_env_file(path: str | Path) -> dict[str, str]:

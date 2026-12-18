@@ -1,5 +1,53 @@
-{"id": "q1", "input": "What is the capital of France?", "reference": "Paris", "metadata": {"category": "geography"}}
-{"id": "q2", "input": "What is the boiling point of water at sea level in Celsius?", "reference": "100 degrees Celsius", "metadata": {"category": "science"}}
-{"id": "q3", "input": "Who wrote the play Romeo and Juliet?", "reference": "William Shakespeare", "metadata": {"category": "literature"}}
-{"id": "q4", "input": "Which planet is the largest in our solar system?", "reference": "Jupiter", "metadata": {"category": "science"}}
-{"id": "q5", "input": "How many continents are there on Earth?", "reference": "Seven", "metadata": {"category": "geography"}}
+{"id": "qa-001", "question": "What is the powerhouse of the cell?", "answer": "mitochondria", "aliases": ["mitochondrion"], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-002", "question": "What process do plants use to make food from sunlight?", "answer": "photosynthesis", "aliases": [], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-003", "question": "Which gas do plants absorb from the air for photosynthesis?", "answer": "carbon dioxide", "aliases": ["CO2"], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-004", "question": "What is the chemical symbol for gold?", "answer": "Au", "aliases": [], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-005", "question": "What is the chemical formula of water?", "answer": "H2O", "aliases": [], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-006", "question": "What is the atomic number of carbon?", "answer": "6", "aliases": ["six"], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-007", "question": "What is the hardest naturally occurring substance?", "answer": "diamond", "aliases": [], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-008", "question": "Who discovered penicillin?", "answer": "Alexander Fleming", "aliases": ["Fleming"], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-009", "question": "Which planet is known as the Red Planet?", "answer": "Mars", "aliases": [], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-010", "question": "What is the chemical formula of common table salt?", "answer": "NaCl", "aliases": ["sodium chloride"], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-011", "question": "At what temperature in degrees Celsius does water freeze at sea level?", "answer": "0", "aliases": ["0 degrees", "zero"], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-012", "question": "Which is the largest planet in our solar system?", "answer": "Jupiter", "aliases": [], "metadata": {"category": "science", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-013", "question": "Which is the largest ocean on Earth?", "answer": "Pacific Ocean", "aliases": ["Pacific"], "metadata": {"category": "geography", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-014", "question": "What is the highest mountain above sea level?", "answer": "Mount Everest", "aliases": ["Everest"], "metadata": {"category": "geography", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-015", "question": "What is the capital of Madhya Pradesh?", "answer": "Bhopal", "aliases": [], "metadata": {"category": "geography", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-016", "question": "What is the capital of Japan?", "answer": "Tokyo", "aliases": [], "metadata": {"category": "geography", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-017", "question": "How many continents are there?", "answer": "7", "aliases": ["seven"], "metadata": {"category": "geography", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-018", "question": "What is the capital of France?", "answer": "Paris", "aliases": [], "metadata": {"category": "geography", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-019", "question": "What is the capital of Canada?", "answer": "Ottawa", "aliases": [], "metadata": {"category": "geography", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-020", "question": "What is the currency of Japan?", "answer": "yen", "aliases": ["Japanese yen"], "metadata": {"category": "geography", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-021", "question": "In which year did India gain independence?", "answer": "1947", "aliases": [], "metadata": {"category": "history", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-022", "question": "Who was the first Prime Minister of India?", "answer": "Jawaharlal Nehru", "aliases": ["Nehru"], "metadata": {"category": "history", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-023", "question": "In which year did World War II end?", "answer": "1945", "aliases": [], "metadata": {"category": "history", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-024", "question": "Who painted the Mona Lisa?", "answer": "Leonardo da Vinci", "aliases": ["da Vinci", "Leonardo"], "metadata": {"category": "history", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-025", "question": "Who chaired the drafting committee of the Constitution of India?", "answer": "B. R. Ambedkar", "aliases": ["Ambedkar", "BR Ambedkar", "Dr. Ambedkar"], "metadata": {"category": "history", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-026", "question": "Who wrote the novel Frankenstein?", "answer": "Mary Shelley", "aliases": ["Shelley"], "metadata": {"category": "history", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-027", "question": "Who was the first person to walk on the Moon?", "answer": "Neil Armstrong", "aliases": ["Armstrong"], "metadata": {"category": "history", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-028", "question": "Which Mughal emperor built the Taj Mahal?", "answer": "Shah Jahan", "aliases": [], "metadata": {"category": "history", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-029", "question": "What does HTTP stand for?", "answer": "HyperText Transfer Protocol", "aliases": ["Hypertext Transfer Protocol"], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-030", "question": "What does SQL stand for?", "answer": "Structured Query Language", "aliases": [], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-031", "question": "Who created the Python programming language?", "answer": "Guido van Rossum", "aliases": ["van Rossum"], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-032", "question": "How many bits are in a byte?", "answer": "8", "aliases": ["eight"], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-033", "question": "What is the decimal number 10 written in binary?", "answer": "1010", "aliases": [], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-034", "question": "What does HTML stand for?", "answer": "HyperText Markup Language", "aliases": ["Hypertext Markup Language"], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-035", "question": "What does CPU stand for?", "answer": "Central Processing Unit", "aliases": [], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-036", "question": "What does RAM stand for?", "answer": "Random Access Memory", "aliases": [], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-037", "question": "Which data structure follows the first-in, first-out (FIFO) principle?", "answer": "queue", "aliases": ["a queue"], "metadata": {"category": "computing", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-038", "question": "What is the square root of 144?", "answer": "12", "aliases": ["twelve"], "metadata": {"category": "math", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-039", "question": "What is 15 percent of 200?", "answer": "30", "aliases": ["thirty"], "metadata": {"category": "math", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-040", "question": "What is the sum of the interior angles of a triangle, in degrees?", "answer": "180", "aliases": ["180 degrees"], "metadata": {"category": "math", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-041", "question": "What is the value of pi rounded to two decimal places?", "answer": "3.14", "aliases": [], "metadata": {"category": "math", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-042", "question": "What is 2 to the power of 10?", "answer": "1024", "aliases": [], "metadata": {"category": "math", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-043", "question": "What is 9 multiplied by 8?", "answer": "72", "aliases": ["seventy-two"], "metadata": {"category": "math", "difficulty": "easy", "type": "factual"}}
+{"id": "qa-044", "question": "Which is the largest desert in the world, counting polar deserts?", "answer": "Antarctica", "aliases": ["Antarctic Desert", "Antarctic"], "metadata": {"category": "science", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-045", "question": "How many moons does Mars have?", "answer": "2", "aliases": ["two"], "metadata": {"category": "science", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-046", "question": "What is the capital of Australia?", "answer": "Canberra", "aliases": [], "metadata": {"category": "geography", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-047", "question": "What is the chemical symbol for tungsten?", "answer": "W", "aliases": [], "metadata": {"category": "science", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-048", "question": "What is 17 multiplied by 23?", "answer": "391", "aliases": [], "metadata": {"category": "math", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-049", "question": "What is the time complexity of binary search on a sorted array of n elements?", "answer": "O(log n)", "aliases": ["logarithmic", "log n", "O(logn)"], "metadata": {"category": "computing", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-050", "question": "Who was the first woman to win a Nobel Prize?", "answer": "Marie Curie", "aliases": ["Curie", "Marie Sklodowska Curie"], "metadata": {"category": "history", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-051", "question": "What is the smallest prime number?", "answer": "2", "aliases": ["two"], "metadata": {"category": "math", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-052", "question": "Which planet in our solar system has the shortest day?", "answer": "Jupiter", "aliases": [], "metadata": {"category": "science", "difficulty": "hard", "type": "factual"}}
+{"id": "qa-053", "question": "Which is the longest river in Africa?", "answer": "Nile", "aliases": ["River Nile", "the Nile"], "metadata": {"category": "geography", "difficulty": "hard", "type": "factual"}}

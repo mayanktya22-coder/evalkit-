@@ -98,6 +98,14 @@ class ExperimentConfig(BaseModel):
     prompts: list[str]
     models: list[str]
     output: str
+    judge_model: str | None = None
+    hallucination_dataset: str | None = None
+    accuracy_temperature: float = 0.0
+    consistency_temperature: float = 0.7
+    consistency_repeats: int = 3
+    consistency_paraphrases: int = 3
+    daily_request_budget_env: str = "DAILY_REQUEST_BUDGET"
+    assumed_claims_per_answer: int = 2
 
     @field_validator("prompts", "models")
     @classmethod
@@ -105,6 +113,38 @@ class ExperimentConfig(BaseModel):
         """Require at least one entry."""
         if not value:
             raise ValueError("must contain at least one entry")
+        return value
+
+    @field_validator("accuracy_temperature")
+    @classmethod
+    def _non_negative_accuracy_temperature(cls, value: float) -> float:
+        """Accuracy temperature must be zero or more."""
+        if value < 0:
+            raise ValueError("accuracy_temperature must be zero or more")
+        return value
+
+    @field_validator("consistency_temperature")
+    @classmethod
+    def _positive_consistency_temperature(cls, value: float) -> float:
+        """Consistency temperature must be greater than zero."""
+        if value <= 0:
+            raise ValueError("consistency_temperature must be greater than 0")
+        return value
+
+    @field_validator("consistency_repeats", "consistency_paraphrases")
+    @classmethod
+    def _at_least_one(cls, value: int) -> int:
+        """Repeats and paraphrases must be at least one."""
+        if value < 1:
+            raise ValueError("must be at least 1")
+        return value
+
+    @field_validator("assumed_claims_per_answer")
+    @classmethod
+    def _claims_estimate_non_negative(cls, value: int) -> int:
+        """The dry-run claim estimate must be zero or more."""
+        if value < 0:
+            raise ValueError("assumed_claims_per_answer must be zero or more")
         return value
 
 

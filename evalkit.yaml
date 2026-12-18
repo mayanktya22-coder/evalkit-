@@ -18,3 +18,12 @@ models:
     api_key_env: GROQ_API_KEY
     temperature: 0.0
     max_tokens: 1024
+
+  # Separate judge for experiments/real_run.yaml.
+  # USER MUST EDIT: set a real judge model, base URL, and key env name.
+  judge-model:
+    model: placeholder-judge-model
+    base_url: https://example.invalid/v1
+    api_key_env: JUDGE_API_KEY
+    temperature: 0.0
+    max_tokens: 1024

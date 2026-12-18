@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "position_bias": {
+    "n": 6,
+    "first_position_win_rate": 0.583,
+    "order_consistent_rate": 0.833,
+    "position_bias_rate": 0.167,
+    "comparisons": [
+      {"id": "c1", "forward_winner": "A", "swapped_winner": "A", "consistent": true},
+      {"id": "c2", "forward_winner": "B", "swapped_winner": "B", "consistent": true},
+      {"id": "c3", "forward_winner": "B", "swapped_winner": "B", "consistent": true},
+      {"id": "c4", "forward_winner": "A", "swapped_winner": "B", "consistent": false},
+      {"id": "c5", "forward_winner": "B", "swapped_winner": "B", "consistent": true},
+      {"id": "c6", "forward_winner": "A", "swapped_winner": "A", "consistent": true}
+    ]
+  },
+  "verbosity_bias": {
+    "n": 6,
+    "n_comparable": 3,
+    "longer_win_rate": 1.0,
+    "comparisons": [
+      {"id": "c1", "winner": "A", "words_a": 1, "words_b": 1, "longer": null, "longer_won": null},
+      {"id": "c2", "winner": "B", "words_a": 1, "words_b": 10, "longer": "B", "longer_won": true},
+      {"id": "c3", "winner": "B", "words_a": 1, "words_b": 1, "longer": null, "longer_won": null},
+      {"id": "c4", "winner": "A", "words_a": 3, "words_b": 3, "longer": null, "longer_won": null},
+      {"id": "c5", "winner": "B", "words_a": 2, "words_b": 14, "longer": "B", "longer_won": true},
+      {"id": "c6", "winner": "A", "words_a": 7, "words_b": 3, "longer": "A", "longer_won": true}
+    ]
+  }
+}

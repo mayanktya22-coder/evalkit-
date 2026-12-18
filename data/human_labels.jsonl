@@ -1,6 +1,4 @@
-{"id": "c1", "question": "What is the capital of France?", "answer_a": "Paris", "answer_b": "Lyon", "human_label": "A", "judge_label": "A", "synthetic": true}
-{"id": "c2", "question": "Who wrote the play Romeo and Juliet?", "answer_a": "Shakespeare", "answer_b": "William Shakespeare wrote the play Romeo and Juliet in the 1590s.", "human_label": "B", "judge_label": "B", "synthetic": true}
-{"id": "c3", "question": "What is 7 times 8?", "answer_a": "56", "answer_b": "54", "human_label": "A", "judge_label": "B", "synthetic": true}
-{"id": "c4", "question": "What is the boiling point of water at sea level in Celsius?", "answer_a": "212 degrees Fahrenheit", "answer_b": "100 degrees Celsius", "human_label": "B", "judge_label": "A", "synthetic": true}
-{"id": "c5", "question": "How many continents are there on Earth?", "answer_a": "Seven continents.", "answer_b": "There are seven continents: Africa, Antarctica, Asia, Europe, North America, Oceania, and South America.", "human_label": "B", "judge_label": "B", "synthetic": true}
-{"id": "c6", "question": "Who painted the Mona Lisa?", "answer_a": "Leonardo da Vinci painted the Mona Lisa.", "answer_b": "Vincent van Gogh.", "human_label": "A", "judge_label": "A", "synthetic": true}
+
+{"id": "REPLACE_WITH_RESULT_ID", "item_id": "qa-001", "model": "REPLACE_WITH_MODEL_NAME", "label": null, "notes": "", "synthetic": false}
+{"id": "REPLACE_WITH_RESULT_ID", "item_id": "hal-004", "model": "REPLACE_WITH_MODEL_NAME", "label": null, "notes": "", "synthetic": false}
+ 

@@ -11,6 +11,7 @@ from pathlib import Path
 
 from evalkit.calibration import (
     SYNTHETIC_LABELS_WARNING,
+    CalibrationReport,
     calibrate,
     load_human_labels,
 )
@@ -335,19 +336,96 @@ def _image_link(chart: Path, output_path: Path) -> str:
     return relative.replace(os.sep, "/")
 
 
-def _judge_reliability_lines(labels_path: Path) -> list[str]:
-    """Build the judge reliability markdown section."""
-    lines = ["## Judge reliability", ""]
+def _load_calibration(
+    labels_path: Path,
+) -> tuple[CalibrationReport | None, str]:
+    """Load human labels once and return the calibration report or a message."""
     if not labels_path.exists():
-        lines.append(f"Human label file not found: `{labels_path}`.")
-        lines.append("")
-        return lines
+        return None, f"Human label file not found: `{labels_path}`."
     items = load_human_labels(labels_path)
     if not items:
-        lines.append(f"No human labels found in `{labels_path}`.")
+        return None, f"No human labels found in `{labels_path}`."
+    return calibrate(items), ""
+
+
+def _honest_reporting_lines(
+    model_stats: Sequence[ModelStats],
+    tests: Sequence[tuple[str, str, PairedBootstrapResult]],
+    calibration: CalibrationReport | None,
+    *,
+    min_n: int = 50,
+    min_kappa: float = 0.4,
+) -> list[str]:
+    """Build the honest reporting section: sample sizes, significance, warnings."""
+    lines = [
+        "## Honest reporting",
+        "",
+        "| Model | Outputs (n) |",
+        "|---|---:|",
+    ]
+    for stat in model_stats:
+        lines.append(f"| {_clean_cell(stat.model)} | {stat.n} |")
+    lines.append("")
+
+    if tests:
+        lines.append("Differences between models (paired bootstrap test):")
+        lines.append("")
+        for model_a, model_b, result in tests:
+            if result.significant:
+                verdict = "statistically significant"
+            else:
+                verdict = "not statistically significant"
+            lines.append(
+                f"- `{model_a}` vs `{model_b}`: mean difference "
+                f"{result.mean_difference:+.3f}, p = {result.p_value:.4f} "
+                f"({verdict})."
+            )
+        lines.append("")
+    else:
+        lines.extend(
+            [
+                "Differences between models: not tested (fewer than two models).",
+                "",
+            ]
+        )
+
+    warnings: list[str] = []
+    for stat in model_stats:
+        if stat.n < min_n:
+            warnings.append(
+                f"Small sample: `{stat.model}` has n = {stat.n} outputs "
+                f"(less than {min_n}). Its score is uncertain."
+            )
+    if calibration is not None and calibration.cohen_kappa < min_kappa:
+        warnings.append(
+            f"Weak judge agreement: Cohen's kappa is "
+            f"{calibration.cohen_kappa:.3f} (less than {min_kappa}). "
+            "Judge labels may be unreliable."
+        )
+    if warnings:
+        lines.append("Warnings:")
+        lines.append("")
+        for warning in warnings:
+            lines.append(f"> **Warning:** {warning}")
+            lines.append("")
+    else:
+        lines.extend(["No warnings.", ""])
+    return lines
+
+
+def _judge_reliability_lines(
+    labels_path: Path,
+    report: CalibrationReport | None = None,
+    message: str = "",
+) -> list[str]:
+    """Build the judge reliability markdown section."""
+    lines = ["## Judge reliability", ""]
+    if report is None:
+        if not message:
+            message = f"No human labels found in `{labels_path}`."
+        lines.append(message)
         lines.append("")
         return lines
-    report = calibrate(items)
     lines.extend(
         [
             f"Human labels from `{labels_path}` ({report.n} labelled pairs).",
@@ -404,6 +482,7 @@ def build_report(
     tests = pairwise_tests(
         scored, confidence=confidence, n_resamples=n_resamples, seed=seed
     )
+    calibration, calibration_message = _load_calibration(Path(labels_path))
     chart_paths = make_charts(scored, model_stats, charts_dir)
 
     lines: list[str] = [
@@ -427,6 +506,10 @@ def build_report(
             f"[{stat.ci_low:.3f}, {stat.ci_high:.3f}] |"
         )
     lines.append("")
+
+    lines.extend(
+        _honest_reporting_lines(model_stats, tests, calibration)
+    )
 
     if tests:
         lines.extend(
@@ -503,7 +586,11 @@ def build_report(
         ]
     )
 
-    lines.extend(_judge_reliability_lines(Path(labels_path)))
+    lines.extend(
+        _judge_reliability_lines(
+            Path(labels_path), calibration, calibration_message
+        )
+    )
 
     lines.extend(["## Failure gallery", ""])
     worst = sorted(scored, key=lambda item: item.score)[:max_failures]

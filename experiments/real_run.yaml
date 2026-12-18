@@ -1,0 +1,53 @@
+# Real evaluation run for EvalKit.
+# Run every command from the evalkit/ folder.
+# USER MUST EDIT: replace the placeholder model names below with your models.
+# Model names must match keys under `models:` in evalkit.yaml.
+
+name: real_run
+
+# QA dataset for accuracy and consistency. USER MUST FILL this file.
+# Use data/dataset_template.jsonl as the schema example.
+dataset: data/real_qa.jsonl
+
+# Hallucination dataset for claim checks and abstention. USER MUST FILL this file.
+# It uses the same item schema as data/hallucination.jsonl.
+hallucination_dataset: data/real_hallucination.jsonl
+
+# Prompt variants used to answer each item. Keep one prompt for the real run.
+prompts:
+  - prompts/qa_direct.txt
+
+# Two models under test. EDIT: replace with the names of your two models.
+models:
+  - gemini-flash
+  - groq-llama
+
+# Separate judge model. EDIT: replace with a model different from both models
+# under test. It must be defined in evalkit.yaml under `models:`.
+# The run errors if this judge is the same model as a model under test
+# (unless allow_same_judge: true is set in evalkit.yaml).
+judge_model: judge-model
+
+# Temperature for accuracy answers. 0 gives repeatable answers.
+accuracy_temperature: 0.0
+
+# Temperature for consistency repeats. Must be greater than 0.
+consistency_temperature: 0.7
+
+# Number of repeats per question for self-consistency.
+consistency_repeats: 3
+
+# Number of paraphrase questions per question for paraphrase consistency.
+consistency_paraphrases: 2
+
+# Env variable name that holds the daily request budget.
+# The value is read from the process env or .env; if unset, evalkit.yaml is used.
+daily_request_budget_env: DAILY_REQUEST_BUDGET
+
+# Planning estimate for --dry-run only. Hallucination claim checks make one judge
+# request per extracted claim. The real count depends on the model answers.
+assumed_claims_per_answer: 2
+
+# Accuracy result file. Hallucination writes results/hallucination.jsonl and
+# consistency writes results/consistency.jsonl in the same folder.
+output: results/sample_qa.jsonl

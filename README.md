@@ -66,13 +66,19 @@ Use this template for each problem you met.
 
 ## Limitations
 
+USER MUST FILL: write your own paragraph below for your real run report. Keep the facts, remove the blanks.
+
+> This evaluation uses _N_ items per model. _State if differences are statistically significant._ The judge agrees with my labels at Cohen's kappa _value_. _State any small samples or weak judge agreement._ Results only cover _the data and prompts in this run_, so _state what the results cannot show_.
+
+Project limitations:
+
 - Model scoring needs API keys. No real model call runs without `.env`.
 - The report scores outputs with token F1 against the reference answer. It does not run the LLM judge or the hallucination scorer in the report.
 - Cost starts at 0.0000 until you set `input_cost_per_1m` and `output_cost_per_1m` in `evalkit.yaml`.
 - Latency is the time around one cached or live call. Cached calls make the mean latency lower.
 - CIs and kappa need many samples to be useful. With small sets the intervals are wide.
 - The config loader reads only a small part of YAML. It does not support anchors or lists of mappings.
-- The judge model is not forced to differ from the model under test. The config has a `judge_model` field, but the code does not check it yet.
+- The judge model must differ from each model under test. `enforce_judge_independence` raises an error when they match, unless `allow_same_judge: true` is set.
 - The project handles one question and one answer per sample. It does not test multi-turn chat.
 - `report` requires `results/sample_qa.jsonl`. Run an experiment before you build a report.
 

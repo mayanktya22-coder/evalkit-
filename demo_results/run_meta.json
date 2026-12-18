@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "run_date": null,
+  "items": 40,
+  "models": ["gemini-flash", "groq-llama"],
+  "judge_model": "groq-llama",
+  "dataset_size": null,
+  "item_types": {},
+  "labels_real": false,
+  "label_count": 0
+}
